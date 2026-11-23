@@ -10,7 +10,7 @@ interface Props {
     subHeader?: string
 }
 
-function AssetRequest({
+function FinanceResourceRequestPage({
                    parent_id,
                    subHeader
                }: Props) {
@@ -76,7 +76,7 @@ function AssetRequest({
         formInputs: _deptFormInputs,
         url: url,
         modalTitle: 'Resource Request',
-        viewUrl: '/resource-request/',
+        viewUrl: '/resource-request/finance-resource-request',
         state_properties: [],
         permission: permission,
         isApiV2: true,
@@ -99,4 +99,4 @@ function AssetRequest({
     )
 }
 
-export default AssetRequest
+export default FinanceResourceRequestPage

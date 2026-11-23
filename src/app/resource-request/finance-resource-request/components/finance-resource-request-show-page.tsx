@@ -16,12 +16,12 @@ import {showConfirmationModal} from "@/utils/show-alert-dialog";
 import {useGlobalContextHook} from "@/hooks/useGlobalContextHook";
 import RequestedItems from "@/app/resource-request/components/requested-items";
 
-export default function AssetRequestShowPageComponent({resourceRequestId}: { resourceRequestId: string }) {
+export default function FinanceResourceRequestShowPageComponent({financeResourceRequestId}: { financeResourceRequestId: string }) {
     const permission = "resource_request";
     const router = useRouter();
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(false);
-    const id = resourceRequestId;
+    const id = financeResourceRequestId;
     const {dispatch, state} = useGlobalContextHook()
 
     const url = `asset-requests/${id}`;

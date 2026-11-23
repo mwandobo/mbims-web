@@ -106,12 +106,47 @@ const items: ISidebarItem[] = [
             },
         ]
     },
+
+
     {
         name: 'Resource Request',
         path: '/resource-request',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         permission: 'resource_request_read',
-        icon: FileUser
+        icon: ShieldEllipsis,
+        items: [
+            {
+                name: 'Finance Request',
+                path: '/resource-request/finance-resource-request',
+                permission: 'finance_resource_request_read',
+                icon: FileUser
+            },
+        ]
     },
+
+
+    // {
+    //     name: 'Resource Request',
+    //     path: '/resource-request',
+    //     permission: 'resource_request_read',
+    //     icon: FileUser
+    // },
 
     {
         name: 'Performance Management',
