@@ -111,23 +111,6 @@ const items: ISidebarItem[] = [
     {
         name: 'Resource Request',
         path: '/resource-request',
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         permission: 'resource_request_read',
         icon: ShieldEllipsis,
         items: [

@@ -63,8 +63,8 @@ function FinanceResourceRequestPage({
         },
     ]
 
-    const permission = 'resource_request'
-    const url = `/asset-requests`
+    const permission = 'finance_resource_request'
+    const url = `/resource-request/finance-resource-request`
 
     const {
         loading,

@@ -17,14 +17,14 @@ import {useGlobalContextHook} from "@/hooks/useGlobalContextHook";
 import RequestedItems from "@/app/resource-request/components/requested-items";
 
 export default function FinanceResourceRequestShowPageComponent({financeResourceRequestId}: { financeResourceRequestId: string }) {
-    const permission = "resource_request";
+    const permission = "finance_resource_request";
     const router = useRouter();
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(false);
     const id = financeResourceRequestId;
     const {dispatch, state} = useGlobalContextHook()
 
-    const url = `asset-requests/${id}`;
+    const url = `/resource-request/finance-resource-request/${id}`;
     const navigateToLogin = () => {
         return router.push("/login");
     };
