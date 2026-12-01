@@ -100,7 +100,8 @@ export default function FinanceResourceRequestShowPageComponent({financeResource
 
     const buttonsBody = () => {
         const showButton = () => {
-            if (data?.status <= 0 && data?.requestedItemsQuantity > 0) {
+            // if (data?.status <= 0 && (data?.requestedItemsQuantity > 0 || )) {
+            if (data?.status <= 0) {
                 return true;
             }
             return false;

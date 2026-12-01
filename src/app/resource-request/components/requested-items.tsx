@@ -35,10 +35,9 @@ const formInputs = [
         layout: 'column'
     },
     {
-        name: 'quantity',
+        name: 'amount',
         type: 'text',
-        label: 'Quantity',
-        value: '1',
+        label: 'Amount',
         required: true,
         isError: false,
         errorMessage: '',
@@ -60,10 +59,10 @@ const columns = [
         label: 'Category Name',
     },
     {
-        id: 'quantity',
+        id: 'amount',
         numeric: false,
         disablePadding: false,
-        label: 'Quantity',
+        label: 'Amount',
     },
 
 ]
@@ -75,7 +74,7 @@ interface Props {
 }
 
 function RequestedItems({requestId, permission, isShowButtons}: Props) {
-    const url = `/requested-items?requestId=${requestId}`
+    const url = `resource-request/requested-item?requestId=${requestId}`
 
     const {
         loading,
