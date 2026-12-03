@@ -66,7 +66,9 @@ add show password
 in list approvers show who have approved
 handle once approval started and then the edit or delete level have perfomed ... what does it affect the previous 
 on the footer check space
-
+when in recover mode, button to go back to the login page
+role and position on edit and delete
+approval remark window to be minimized
 
 
 

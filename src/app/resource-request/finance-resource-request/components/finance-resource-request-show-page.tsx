@@ -76,22 +76,10 @@ export default function FinanceResourceRequestShowPageComponent({financeResource
     const {
         approvalsAndButtonsWrapper,
     } = useApprovalsAndButtonsHook({
-        approval_slug: ASSET_REQUEST_APPROVAL,
-        from: ASSET_REQUEST_APPROVAL,
-        from_id: id,
-        approvalStatus: data?.approvalStatus,
-        hasApprovalMode: data?.hasApprovalMode,
-        shouldApprove: data?.shouldApprove,
-        isMyLevelApproved: data?.isMyLevelApproved,
-        currentLevelId: data?.currentLevelId,
-        entityCreatorId: data?.createdById,
+        data,
         entityId: id,
-        entityName: data?.entityName,
-        extraData1: data?.items,
-        onAfterApprove: fetchData,
-        approvers: data?.approvers,
         redirectUrl: `resource-request/${id}`,
-        hasApprovedStarted: data?.hasApprovedStarted,
+        onAfterApprove: fetchData,
     })
 
     useEffect(() => {

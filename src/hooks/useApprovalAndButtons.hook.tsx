@@ -236,31 +236,6 @@ export const useApprovalsAndButtonsHook = ({
                     width="28%"
                 >
                     <div className="space-y-4">
-                        {/* List of current approvers */}
-                        {/*<div className="space-y-3">*/}
-                        {/*    {approvers.map((approver, index) => (*/}
-                        {/*        <div*/}
-                        {/*            key={index}*/}
-                        {/*            className="flex items-start gap-3 rounded-lg border border-border bg-muted/30 px-3 py-2.5"*/}
-                        {/*        >*/}
-                        {/*            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">*/}
-                        {/*                {index + 1}*/}
-                        {/*            </div>*/}
-
-                        {/*            <div className="min-w-0 flex-1">*/}
-                        {/*                <p className="truncate text-sm font-medium text-foreground">*/}
-                        {/*                    {approver.name}*/}
-                        {/*                </p>*/}
-                        {/*                {approver.positionName && (*/}
-                        {/*                    <p className="truncate text-xs text-muted-foreground">*/}
-                        {/*                        {approver.positionName}*/}
-                        {/*                    </p>*/}
-                        {/*                )}*/}
-                        {/*            </div>*/}
-                        {/*        </div>*/}
-                        {/*    ))}*/}
-                        {/*</div>*/}
-
                         <div className="space-y-3">
                             {approvers.map((approver, index) => (
                                 <div
