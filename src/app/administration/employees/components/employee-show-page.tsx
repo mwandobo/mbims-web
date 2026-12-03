@@ -90,6 +90,7 @@ export default function EmployeeShowPage({
                         { label: "Unit", value: data?.unitName ?? "---" },
                         { label: "Department", value: data?.departmentName ?? "---" },
                         { label: "Position", value: data?.positionName ?? "---" },
+                        { label: "Role", value: data?.roleName ?? "---" },
                     ]}
                     titleA="Employee"
                     titleB={data?.name}

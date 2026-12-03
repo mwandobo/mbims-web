@@ -10,49 +10,76 @@ import {capitalizeFirstWord} from "@/utils/string-manipulations";
 import ApprovalSlideOver from "@/app/administration/approvals/components/approval-slide-over.component";
 import ChangeApprovalLevelsModal from "@/app/administration/approvals/components/change-approval-levels-modal";
 
-interface Props {
-    approval_slug?: string;
-    from: string;
-    from_id: string;
-    parent?: string;
+// interface Props {
+//     approval_slug?: string;
+//     from: string;
+//     from_id: string;
+//     parent?: string;
+//     approvalStatus?: string;
+//     hasApprovalMode?: boolean;
+//     hasApprovedStarted?: boolean;
+//     isMyLevelApproved?: boolean;
+//     shouldApprove?: boolean;
+//     currentLevelId?: string;
+//     entityId?: string;
+//     entityName?: string;
+//     extraData1?: any;
+//     entityCreatorId?: string;
+//     redirectUrl?: string;
+//     approvers?:Array<{
+//         position: string;
+//         users?: string[];
+//         // add any other fields you have (email, level, etc.)
+//     }>;
+//     onAfterApprove?: () => Promise<void> | void; // ✅ new
+// }
+
+export interface ApprovalData {
     approvalStatus?: string;
     hasApprovalMode?: boolean;
     hasApprovedStarted?: boolean;
     isMyLevelApproved?: boolean;
     shouldApprove?: boolean;
     currentLevelId?: string;
-    entityId?: string;
     entityName?: string;
-    extraData1?: any;
-    entityCreatorId?: string;
-    redirectUrl?: string;
-    approvers?:Array<{
+    createdById?: string;
+    items?: any;
+    approvers?: Array<{
         position: string;
         users?: string[];
-        // add any other fields you have (email, level, etc.)
     }>;
-    onAfterApprove?: () => Promise<void> | void; // ✅ new
+}
+
+interface Props {
+    data?: ApprovalData | null;
+    entityId?: string;
+    redirectUrl?: string;
+    extraData1?: any;                       // optional override for data.items
+    onAfterApprove?: () => Promise<void> | void;
 }
 
 export const useApprovalsAndButtonsHook = ({
-                                               approval_slug,
-                                               from,
-                                               from_id,
-                                               parent,
-                                               hasApprovalMode,
-                                               approvalStatus,
+                                               data,
                                                entityId,
-                                               entityName,
-                                               shouldApprove,
-                                               isMyLevelApproved,
-                                               currentLevelId,
-                                               entityCreatorId,
                                                redirectUrl,
                                                extraData1,
-                                               approvers,
                                                onAfterApprove,
-                                               hasApprovedStarted
                                            }: Props) => {
+
+    const {
+        approvalStatus,
+        hasApprovalMode,
+        hasApprovedStarted,
+        isMyLevelApproved,
+        shouldApprove,
+        currentLevelId,
+        entityName,
+        approvers,
+    } = data ?? {};
+
+    const entityCreatorId = data?.createdById;
+    const extraData = extraData1 ?? data?.items;
+
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalTitle, setModalTitle] = useState("");
     const [remark, setRemark] = useState('');

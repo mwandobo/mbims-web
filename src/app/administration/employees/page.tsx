@@ -131,6 +131,18 @@ function Employees({
             disablePadding: false,
             label: 'Phone',
         },
+        {
+            id: 'positionName',
+            numeric: false,
+            disablePadding: false,
+            label: 'Position',
+        },
+        {
+            id: 'roleName',
+            numeric: false,
+            disablePadding: false,
+            label: 'Role',
+        },
 
         {
             id: 'createdAt',
