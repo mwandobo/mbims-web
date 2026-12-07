@@ -12,6 +12,7 @@ import Header from "@/components/header/header.component";
 import Sidebar from "@/components/sidebar/sidebar";
 import AuthenticatedApp from "@/components/authentication/authenticated-app";
 import ThemeProvider from "@/components/theme/theme-provider";
+import AppShell from "@/components/layout/app-shell";
 
 const inter = Inter({subsets: ["latin"]});
 
@@ -59,15 +60,9 @@ export default function RootLayout({children}: Props) {
                         <AuthenticatedApp>
                             <HydrationZustand>
                                 <GlobalContextProvider>
-                                    <div className="flex h-screen w-full text-foreground">
-                                        <Sidebar />
-                                        <div className="flex flex-col flex-1 min-w-0 h-screen">
-                                            <Header />
-                                            <MainComponentWrapper>{children}</MainComponentWrapper>
-                                        </div>
-                                        <SlideOverRender />
-                                        <ToastContainer />
-                                    </div>
+                                    <AppShell>{children}</AppShell>
+                                    <SlideOverRender />
+                                    <ToastContainer />
                                 </GlobalContextProvider>
                             </HydrationZustand>
                         </AuthenticatedApp>
