@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useGlobalContextHook } from "@/hooks/useGlobalContextHook";
 import ProfileDropdown from "@/components/dropdown/profile-dropdown.component";
@@ -11,29 +11,13 @@ import {
     removeValueFromLocalStorage,
 } from "@/utils/local-storage.util";
 import ThemeSwitcherComponent from "@/components/header/theme-switcher-component";
-
-type Theme = "brand" | "light" | "dark";
-
-const LOGO_BY_THEME: Record<Theme, string> = {
-    brand: "/logo2.png",      // full color
-    light: "/logo.png",     // dark logo for white header
-    dark: "/logo.png",      // light logo for dark header
-};
-
-function getCurrentTheme(): Theme {
-    if (typeof document === "undefined") return "brand";
-    const root = document.documentElement;
-    if (root.classList.contains("dark")) return "dark";
-    if (root.classList.contains("light")) return "light";
-    return "brand";
-}
+import LogoComponent from "@/components/logo.component";
 
 function Header() {
     const router = useRouter();
     const token = getValueFromLocalStorage("token") || "";
     const { state, dispatch } = useGlobalContextHook();
     const { currentUser, isSideBarHidden } = state;
-    const [theme, setTheme] = useState<Theme>("brand");
 
     useEffect(() => {
         const userInfo = token
@@ -42,21 +26,6 @@ function Header() {
         if (userInfo) {
             dispatch({ type: "SET_CURRENT_USER", payload: userInfo });
         }
-
-        // initial theme
-        setTheme(getCurrentTheme());
-
-        // react when Settings (or anyone) changes the class on <html>
-        const observer = new MutationObserver(() => {
-            setTheme(getCurrentTheme());
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class"],
-        });
-
-        return () => observer.disconnect();
     }, []);
 
     const handleLogout = () => {
@@ -77,21 +46,17 @@ function Header() {
     };
 
     return (
-        <nav className="w-full flex justify-between p-2 py-3 bg-header-bg text-header-text">
-            <div className="flex items-center md:ps-8">
-                <button onClick={toggleSideBar} className="me-3 md:hidden">
+        <nav className="w-full h-16 flex-shrink-0 flex items-center justify-between md:justify-end px-2 bg-header-bg text-header-text">
+            {/* Mobile only: hamburger + logo (desktop logo lives in the sidebar) */}
+            <div className="flex items-center md:hidden">
+                <button onClick={toggleSideBar} className="me-3">
                     {isSideBarHidden ? (
                         <Menu size={32} strokeWidth={2} className="text-header-text/70" />
                     ) : (
                         <X size={32} strokeWidth={2} className="text-header-text" />
                     )}
                 </button>
-
-                <img
-                    src={LOGO_BY_THEME[theme]}
-                    alt="logo"
-                    className="h-10 w-auto"
-                />
+                <LogoComponent />
             </div>
 
             <div className="flex items-center justify-end gap-2 me-4">
