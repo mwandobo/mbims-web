@@ -17,7 +17,7 @@ import React from 'react'
 import SidebarItem from './item'
 import {useGlobalContextHook} from "@/hooks/useGlobalContextHook";
 import {checkPermissions} from "@/utils/check-permissions";
-import LogoComponent from "@/components/logo.component";
+import LogoComponent from "@/components/logo/logo.component";
 
 interface ISidebarItem {
     name: string

@@ -11,7 +11,7 @@ import {
     removeValueFromLocalStorage,
 } from "@/utils/local-storage.util";
 import ThemeSwitcherComponent from "@/components/header/theme-switcher-component";
-import LogoComponent from "@/components/logo.component";
+import LogoComponent from "@/components/logo/logo.component";
 
 function Header() {
     const router = useRouter();
