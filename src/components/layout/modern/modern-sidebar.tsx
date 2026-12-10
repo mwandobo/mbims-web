@@ -2,13 +2,13 @@
 
 import { ArrowLeftFromLine } from 'lucide-react'
 import React from 'react'
-import SidebarItem from '@/components/sidebar/item' // wherever ./item lives
+import SidebarItem from '@/components/sidebar/item'
 import {useGlobalContextHook} from "@/hooks/useGlobalContextHook";
 import {checkPermissions} from "@/utils/check-permissions";
 import Logo from "@/components/logo/logo.component";
 import {items} from "../sidebar-items";
 
-function Sidebar() {
+function ModernSidebar() {
     const {state, dispatch} = useGlobalContextHook()
     const {isSideBarHidden} = state
     const collapsed = isSideBarHidden
@@ -51,4 +51,4 @@ function Sidebar() {
     )
 }
 
-export default Sidebar
+export default ModernSidebar

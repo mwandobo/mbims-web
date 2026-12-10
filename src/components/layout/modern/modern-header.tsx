@@ -11,9 +11,9 @@ import {
     removeValueFromLocalStorage,
 } from "@/utils/local-storage.util";
 import ThemeSwitcherComponent from "@/components/header/theme-switcher-component";
-import Logo from "@/components/logo/logo.component";
+import LogoComponent from "@/components/logo/logo.component";
 
-function Header() {
+function ModernHeader() {
     const router = useRouter();
     const token = getValueFromLocalStorage("token") || "";
     const { state, dispatch } = useGlobalContextHook();
@@ -46,26 +46,29 @@ function Header() {
     };
 
     return (
-        <nav className="w-full flex justify-between p-2 py-3 bg-header-bg text-header-text">
-            <div className="flex items-center md:ps-8">
-                <button onClick={toggleSideBar} className="me-3 md:hidden">
+        <nav className="w-full h-16 flex-shrink-0 flex items-center justify-between md:justify-end px-2 bg-header-bg text-header-text">
+            {/* Mobile only: hamburger + logo (desktop logo lives in the sidebar) */}
+            <div className="flex items-center md:hidden">
+                <button onClick={toggleSideBar} className="me-3">
                     {isSideBarHidden ? (
                         <Menu size={32} strokeWidth={2} className="text-header-text/70" />
                     ) : (
                         <X size={32} strokeWidth={2} className="text-header-text" />
                     )}
                 </button>
-
-                <Logo />
+                <LogoComponent />
             </div>
 
             <div className="flex items-center justify-end gap-2 me-4">
                 <ThemeSwitcherComponent />
                 <NotificationComponent />
-                <ProfileDropdown user={currentUser} handleLogout={handleLogout} />
+                <ProfileDropdown
+                    user={currentUser}
+                    handleLogout={handleLogout}
+                />
             </div>
         </nav>
     );
 }
 
-export default Header;
+export default ModernHeader;

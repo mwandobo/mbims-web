@@ -1,7 +1,7 @@
 "use client"
 
-import {createContext, useReducer, ReactNode} from 'react';
-import {setValueLocalStorage} from "@/utils/local-storage.util";
+import {createContext, useReducer, ReactNode, useEffect} from 'react';
+import {getValueFromLocalStorage, setValueLocalStorage} from "@/utils/local-storage.util";
 
 interface CurrentUserProps {
     first_name: string,
@@ -42,10 +42,10 @@ interface filterBody {
     items: { name: string, value:string }[]
 }
 
-interface pageListData {
-    pageTitle: string,
-    pageSearchKeySlug: any
-}
+export type Layout = "classic" | "modern";
+
+const DEFAULT_LAYOUT: Layout =
+    process.env.NEXT_PUBLIC_LAYOUT === "new" ? "modern" : "classic";
 
 type State = {
     currentUser: CurrentUserProps | null;
@@ -58,10 +58,11 @@ type State = {
     viewItemRefreshAfterApproval: boolean
     viewedItem
     notificationBody
-    planningItem,
+    planningItem
     slideOverContent
     filterBody
     filter: string
+    layout: Layout
 };
 
 type Action = {
@@ -117,7 +118,8 @@ const initialState: State = {
     slideOverContent: initialSlideOverContent,
     filterBody: initialFilteringBody,
     planningItem: initialPlanningItem,
-    filter: ''
+    filter: '',
+    layout: DEFAULT_LAYOUT,
 };
 
 export const GlobalContext = createContext<{ state: State; dispatch: Dispatch }>({
@@ -217,6 +219,12 @@ export const updateContextReducer = (state: State, action: Action): State => {
                 ...state,
                 slideOverContent: action.payload
             };
+        case 'SET_LAYOUT':
+            setValueLocalStorage('layout', action.payload)
+            return {
+                ...state,
+                layout: action.payload
+            };
         default:
             return state;
     }
@@ -228,6 +236,14 @@ type Props = {
 
 export const GlobalContextProvider = ({children}: Props) => {
     const [state, dispatch] = useReducer(updateContextReducer, initialState);
+    useEffect(() => {
+        try {
+            const saved = getValueFromLocalStorage('layout');
+            if (saved === 'classic' || saved === 'modern') {
+                dispatch({type: 'SET_LAYOUT', payload: saved});
+            }
+        } catch {}
+    }, []);
     return (
         <GlobalContext.Provider value={{state, dispatch}}>
             {children}

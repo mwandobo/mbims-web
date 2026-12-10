@@ -1,15 +1,16 @@
 "use client";
 
-import React from "react";
+import React, {useContext} from "react";
 
+import ClassicShell from "@/components/layout/old/classic-shell";
+import {GlobalContext} from "@/context/GlobalContext";
+import ModernShell from "@/components/layout/modern/modern-shell";
 
-import OldShell from "@/components/layout/old/old-shell";
-import NewShell from "@/components/layout/new/new-shell";
-
-const LAYOUT = process.env.NEXT_PUBLIC_LAYOUT ?? "new";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-    return LAYOUT === "old"
-        ? <OldShell>{children}</OldShell>
-        : <NewShell>{children}</NewShell>;
+    const { state } = useContext(GlobalContext);
+
+    return state.layout === "modern"
+        ? <ModernShell>{children}</ModernShell>
+        : <ClassicShell>{children}</ClassicShell>;
 }

@@ -8,7 +8,7 @@ interface Props {
     children: React.ReactNode;
 }
 
-function MainComponentWrapper({ children }: Props) {
+function ClassicMainComponentWrapper({ children }: Props) {
     const { state, dispatch } = useGlobalContextHook();
     const { isSideBarHidden } = state;
 
@@ -45,4 +45,4 @@ function MainComponentWrapper({ children }: Props) {
     );
 }
 
-export default MainComponentWrapper;
+export default ClassicMainComponentWrapper;

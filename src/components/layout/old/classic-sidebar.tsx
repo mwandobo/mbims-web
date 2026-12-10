@@ -7,7 +7,7 @@ import {useGlobalContextHook} from "@/hooks/useGlobalContextHook";
 import {checkPermissions} from "@/utils/check-permissions";
 import {items} from "../sidebar-items";
 
-function Sidebar() {
+function ClassicSidebar() {
     const {state, dispatch} = useGlobalContextHook()
     const {isSideBarHidden} = state
     const collapsed = isSideBarHidden
@@ -61,4 +61,4 @@ function Sidebar() {
     )
 }
 
-export default Sidebar
+export default ClassicSidebar
