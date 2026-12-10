@@ -20,7 +20,7 @@ function Sidebar() {
         <div
             className={`
     fixed inset-y-0 left-0 z-40
-    h-[88.9vh]
+    h-[89.9vh]
     transition-all duration-300 ease-in-out
     border-t border-sidebar-border
 

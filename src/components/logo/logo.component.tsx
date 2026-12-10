@@ -4,8 +4,12 @@ import React, { useEffect, useState } from "react";
 
 type Theme = "brand" | "light" | "dark";
 
+const IS_NEW_LAYOUT = process.env.NEXT_PUBLIC_LAYOUT === "old";
+
+console.log(IS_NEW_LAYOUT);
+
 const LOGO_BY_THEME: Record<Theme, string> = {
-    brand: "/logo4.png",
+    brand: IS_NEW_LAYOUT ? "/logo2.png" : "/logo4.png",
     light: "/logo.png",
     dark: "/logo.png",
 };
