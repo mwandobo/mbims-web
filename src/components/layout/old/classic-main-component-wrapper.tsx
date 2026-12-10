@@ -20,23 +20,26 @@ function ClassicMainComponentWrapper({ children }: Props) {
         <div className="md:flex w-full flex-col relative">
             <button
                 onClick={toggleSideBar}
-                className="hidden md:flex absolute top-3 left-3 z-10 p-1.5 rounded-md
-          bg-button-bg text-button-text border border-button-border
-          hover:bg-button-hover-bg hover:text-button-hover-text
-          shadow-sm transition"
+                className="hidden md:inline-flex absolute top-3 left-3 z-10
+               h-8 w-8 items-center justify-center rounded-md
+               bg-transparent text-button-text/60
+               hover:bg-button-hover-bg/60 hover:text-button-text
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-button-border
+               transition-colors"
                 aria-label={isSideBarHidden ? "Show sidebar" : "Hide sidebar"}
+                title={isSideBarHidden ? "Show sidebar" : "Hide sidebar"}
             >
                 {isSideBarHidden ? (
-                    <ArrowRightFromLine size={20} strokeWidth={2} />
+                    <ArrowRightFromLine size={18} strokeWidth={1.75} />
                 ) : (
-                    <ArrowLeftFromLine size={20} strokeWidth={2} />
+                    <ArrowLeftFromLine size={18} strokeWidth={1.75} />
                 )}
             </button>
 
-            <div className="bg-main-bg pt-6 pb-2 px-4 md:w-[75vw] lg:w-full">
+            <div className="bg-main-bg p-2 md:w-[75vw] lg:w-full">
                 <div
                     className="bg-main-content-bg text-foreground border border-main-content-border
-            p-3 w-full h-[85.7vh] overflow-auto rounded-md"
+                                p-3 w-full h-[88.3vh] overflow-auto rounded-md"
                 >
                     {children}
                 </div>
