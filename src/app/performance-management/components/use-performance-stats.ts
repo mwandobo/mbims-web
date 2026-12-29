@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { getRequest } from "@/utils/api-calls.util";
-import {IndividualPerformance, Metric} from "@/app/performance-management/components/individual/individual.types";
+import {Metric} from "@/app/performance-management/components/performance.types";
 
-export function useIndividualStats(sortBy: Metric, limit?: number, enabled = true) {
-    const [data, setData] = useState<IndividualPerformance[]>([]);
+export function usePerformanceStats<T>(endpoint: string, sortBy: Metric, limit?: number, enabled = true) {
+    const [data, setData] = useState<T[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!enabled) return;
-        let ignore = false; // stops an older, slower response overwriting a newer one
+        let ignore = false;
 
         const load = async () => {
             setLoading(true);
@@ -17,8 +17,7 @@ export function useIndividualStats(sortBy: Metric, limit?: number, enabled = tru
             try {
                 const params = new URLSearchParams({ sortBy });
                 if (limit) params.set("limit", String(limit));
-
-                const res = await getRequest(`performances/individual-stats?${params}`);
+                const res = await getRequest(`${endpoint}?${params}`);
                 if (!ignore) setData(Array.isArray(res?.data) ? res.data : []);
             } catch (err: any) {
                 if (!ignore) setError(err?.response?.data?.message ?? "Failed to load performance data");
@@ -29,7 +28,7 @@ export function useIndividualStats(sortBy: Metric, limit?: number, enabled = tru
 
         load();
         return () => { ignore = true; };
-    }, [sortBy, limit, enabled]);
+    }, [endpoint, sortBy, limit, enabled]);
 
     return { data, loading, error };
 }

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Typography } from 'antd';
 import ProtectedRoute from '@/components/authentication/protected-route';
-import UnitPerformanceComponent from '@/app/performance-management/components/unit-performance.component';
+import UnitPerformanceComponent from '@/app/performance-management/components/unit/unit-performance.component';
 import IndividualPerformanceComponent
     from "@/app/performance-management/components/individual/individual-performance.component";
 
