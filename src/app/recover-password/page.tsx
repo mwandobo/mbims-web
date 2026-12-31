@@ -54,6 +54,14 @@ export default function RecoverPasswordPage() {
         }
     }
 
+    async function handleNavigateToLogin() {
+        try {
+            router.push('/login')
+        } catch (error) {
+            console.error('Error storing data in localStorage:', error);
+        }
+    }
+
     return (
         <AuthSkeletonComponent
             loading={loading}
@@ -72,7 +80,13 @@ export default function RecoverPasswordPage() {
                     layout="column"
                 />
 
-                <div className="w-full flex justify-center mt-4 mb-6">
+                <div className="flex flex-col items-end gap-2 mb-6 text-foreground">
+                    <button
+                        className="text-xs text-muted hover:text-primary hover:underline py-2"
+                        onClick={handleNavigateToLogin}
+                    >
+                        Go Back to Login?
+                    </button>
                     <button
                         onClick={handleSubmit}
                         className="flex w-full border justify-center border-button-border p-2 rounded-2xl shadow-lg items-center

@@ -14,7 +14,7 @@ const PerformancePage = () => {
         <ProtectedRoute permission="performance_read">
             <div className="dashboard-container px-4 py-6 mx-auto">
                 <div className="">
-                    <Title level={2} className="!mb-1">
+                    <Title level={2} className="!mb-1">|
                         MCB Deposits Performance Dashboard
                     </Title>
                     <Text type="secondary">
