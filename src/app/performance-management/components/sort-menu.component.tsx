@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpDown, Check } from "lucide-react";
-import {Metric, METRICS} from "@/app/performance-management/components/performance.types";
+import {Metric, METRICS} from "@/app/performance-management/performance.types";
 
 interface Props {
     value: Metric;

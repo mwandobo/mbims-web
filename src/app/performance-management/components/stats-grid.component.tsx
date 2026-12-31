@@ -1,5 +1,6 @@
 import { Alert, Card, Col, Empty, Row, Spin, Statistic } from "antd";
-import {Metric, METRICS, Stats} from "@/app/performance-management/components/performance.types";
+import {Metric, METRICS, PerformanceStats} from "@/app/performance-management/performance.types";
+
 
 const money = new Intl.NumberFormat("en-TZ", { style: "currency", currency: "TZS", maximumFractionDigits: 0 });
 
@@ -17,7 +18,7 @@ interface Props<T> {
     describe: (item: T) => CardInfo;
 }
 
-export default function StatsGrid<T extends Stats>({ data, loading, error, metrics, describe }: Props<T>) {
+export default function StatsGrid<T extends PerformanceStats>({ data, loading, error, metrics, describe }: Props<T>) {
     if (error) return <Alert type="error" message={error} showIcon />;
 
     return (

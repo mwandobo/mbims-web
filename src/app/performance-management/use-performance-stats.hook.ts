@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { getRequest } from "@/utils/api-calls.util";
-import {Metric} from "@/app/performance-management/components/performance.types";
+import {Metric} from "@/app/performance-management/performance.types";
 
-export function usePerformanceStats<T>(endpoint: string, sortBy: Metric, limit?: number, enabled = true) {
+export function usePerformanceStatsHook<T>(endpoint: string, sortBy: Metric, limit?: number, enabled = true) {
     const [data, setData] = useState<T[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import StatsGrid, {CardInfo} from "@/app/performance-management/components/stats-grid.component";
-import {Metric, PerformanceStats} from "@/app/performance-management/components/performance.types";
-import {usePerformanceStats} from "@/app/performance-management/components/use-performance-stats";
+import {Metric, PerformanceStats} from "@/app/performance-management/performance.types";
+import {usePerformanceStatsHook} from "@/app/performance-management/use-performance-stats.hook";
 import SortMenu from "@/app/performance-management/components/sort-menu.component";
 import AppDialog from "@/components/app-dialog.component";
 
@@ -21,8 +21,8 @@ export default function PerformanceSection<T extends PerformanceStats>({ endpoin
     const [sortBy, setSortBy] = useState<Metric>("CUSTOMER");
     const [showAll, setShowAll] = useState(false);
 
-    const top = usePerformanceStats<T>(endpoint, sortBy, 4);
-    const all = usePerformanceStats<T>(endpoint, sortBy, undefined, showAll);
+    const top = usePerformanceStatsHook<T>(endpoint, sortBy, 4);
+    const all = usePerformanceStatsHook<T>(endpoint, sortBy, undefined, showAll);
 
     const sortMenu = <SortMenu value={sortBy} options={metrics} onChange={setSortBy} />;
 
